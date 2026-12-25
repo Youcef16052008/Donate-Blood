@@ -13,7 +13,7 @@ export async function GET() {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("[health]", error);
-    const safe = /DATABASE_URL|password|authentication|connect|timeout|SSL|relation|does not exist|permission/i.test(message)
+    const safe = /DATABASE_URL|password|authentication|connect|timeout|SSL|certificate|self-signed|relation|does not exist|permission|ECONN/i.test(message)
       ? message.slice(0, 180)
       : "boot_failed";
     return Response.json({ ok: false, db: hasDb, error: safe }, { status: 500 });

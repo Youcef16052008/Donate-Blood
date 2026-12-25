@@ -38,7 +38,9 @@ export const pool =
         maxUses: 7_500,
         allowExitOnIdle: true,
         application_name: "hayatdz",
-        ...(isSupabase && !hasSslMode ? { ssl: { rejectUnauthorized: true } } : {}),
+        // Supabase pooler uses TLS; don't enforce CA-chain validation here because
+        // serverless runtimes may not trust the pooler chain (self-signed in chain).
+        ...(isSupabase && !hasSslMode ? { ssl: { rejectUnauthorized: false } } : {}),
       })
     : unavailablePool);
 

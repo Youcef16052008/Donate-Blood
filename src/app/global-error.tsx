@@ -11,15 +11,21 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           display: "grid",
           placeItems: "center",
           fontFamily: "Tahoma, sans-serif",
-          color: "#2a1419",
-          background: "#fff",
+          color: "#0f172a",
+          background: "linear-gradient(180deg,#fff7f8 0%,#ffffff 100%)",
         }}
       >
-        <main style={{ padding: 24, maxWidth: 460, textAlign: "center", lineHeight: 1.8 }}>
-          <h1 style={{ fontSize: 28 }}>???? DZ ??? ????? ??????</h1>
-          <p>???? ??? ???????. ??????? ???? ???????? ???????: 14 ?? 1021.</p>
-          <p lang="fr" dir="ltr">
-            HayatDZ est momentan?ment indisponible. Urgence : Protection civile, 14 ou 1021.
+        <main style={{ padding: 24, maxWidth: 560, width: "100%", textAlign: "center", lineHeight: 1.8 }}>
+          <div style={{ width: 72, height: 72, margin: "0 auto 16px", borderRadius: 20, background: "#fff1f2", display: "grid", placeItems: "center", fontSize: 34 }}>??</div>
+          <h1 style={{ fontSize: 30, margin: "0 0 10px", color: "#9f1239" }}>???? DZ ??? ????? ??????</h1>
+          <p style={{ margin: "0 0 14px", color: "#334155" }}>?? ????? ?? ??????? ??????? ????. ???? ??????? ??? ?????.</p>
+          <div style={{ background: "#fff", border: "1px solid #fecdd3", borderRadius: 18, padding: 16, margin: "18px 0", textAlign: "start" }}>
+            <p style={{ margin: 0, fontWeight: 700, color: "#9f1239" }}>??????? ????:</p>
+            <p style={{ margin: "8px 0 0" }}>??????? ???????: <strong style={{ fontSize: 22 }}>14</strong> ?? <strong style={{ fontSize: 22 }}>1021</strong></p>
+            <p style={{ margin: "8px 0 0", color: "#475569" }}>????? ????? ??????? ?????? ?????? ??????????? ????? ??????.</p>
+          </div>
+          <p lang="fr" dir="ltr" style={{ margin: "0 0 18px", color: "#475569" }}>
+            HayatDZ est momentan?ment indisponible. Urgence : Protection civile <strong>14</strong> ou <strong>1021</strong>.
           </p>
           <button
             type="button"

@@ -375,14 +375,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {t.readyCta}
           </Link>
         </div>
-        <Image
-          src="/art/ready.webp"
-          alt={t.readyAlt}
-          width={786}
-          height={924}
-          sizes="(min-width: 1024px) 400px, 70vw"
-          className="mx-auto w-full max-w-60 max-lg:order-first sm:max-w-xs lg:max-w-sm"
-        />
+        <div className="max-lg:order-first">
+          <Image
+            src="/images/ready-donor.jpg"
+            alt={t.readyAlt}
+            width={1200}
+            height={1200}
+            sizes="(min-width: 1024px) 480px, 92vw"
+            className="mx-auto aspect-[4/5] w-full max-w-md rounded-[2rem] object-cover shadow-lift ring-1 ring-black/5"
+          />
+        </div>
       </section>
 
       {drives.length > 0 && (

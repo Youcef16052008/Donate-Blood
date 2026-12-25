@@ -1,0 +1,30 @@
+name: Hourly anti-ghost sweep
+
+on:
+  schedule:
+    - cron: "17 * * * *" # hourly (staggered minute); Vercel Hobby cron is daily-only
+  workflow_dispatch:
+
+jobs:
+  sweep:
+    name: Call /api/cron/sweep
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Sweep expired cases / release stale pledges
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_URL:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            echo "APP_URL/CRON_SECRET secrets not configured; skipping."
+            exit 0
+          fi
+          url="${APP_URL%/}/api/cron/sweep"
+          http_code=$(curl -sS -o /tmp/sweep.json -w "%{http_code}" \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "$url")
+          echo "HTTP $http_code"
+          cat /tmp/sweep.json || true
+          test "$http_code" -ge 200 -a "$http_code" -lt 300

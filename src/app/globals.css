@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Alexandria Variable", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+
+  --color-ink: #2a1419;
+  --color-ink-2: #5c454b;
+  --color-ink-3: #7a656a;
+  --color-line: #ecdfe2;
+
+  --color-crimson: #c93756;
+  --color-crimson-deep: #a62643;
+  --color-crimson-soft: #e293a4;
+  --color-rose: #fdf1f3;
+  --color-rose-2: #f8dde3;
+
+  --color-teal: #0f766e;
+  --color-teal-soft: #2a9d8f;
+  --color-teal-deep: #0b4f4a;
+  --color-mint: #e8f4f2;
+  --color-mint-2: #c4e2dd;
+
+  --color-honey: #dfa034;
+  --color-honey-soft: #fcf2de;
+  --color-honey-ink: #7a4f06;
+
+  /* Arabic needs more air between heading lines than French. */
+  --text-xl--line-height: var(--head);
+  --text-2xl--line-height: var(--head);
+  --text-3xl--line-height: var(--head);
+  --text-4xl--line-height: var(--head);
+  --text-5xl--line-height: var(--head);
+
+  --shadow-lift: 0 18px 40px -18px rgb(42 20 25 / 0.35);
+  --animate-late: late 0.3s 0.25s both;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* Appears only when a page takes longer than a blink. */
+@keyframes late {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    clip-path: inset(56% 0 0 0);
+  }
+  50% {
+    clip-path: inset(48% 0 0 0);
+  }
+}
+@keyframes ping-ring {
+  from {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    --head: 1.18;
+    color-scheme: light;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  html[lang="ar"] {
+    --head: 1.4;
+  }
+  html[lang="ar"] body {
+    line-height: 1.8;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: var(--head);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  select,
+  summary,
+  [type="checkbox"],
+  [type="radio"] {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: var(--color-rose-2);
+  }
+  dialog::backdrop {
+    background: rgb(42 20 25 / 0.55);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Buttons ------------------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: 0.9rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      transform 0.18s;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+  .btn-primary {
+    background: var(--color-crimson);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-crimson-deep);
+  }
+  .btn-teal {
+    background: var(--color-teal);
+    color: #fff;
+  }
+  .btn-teal:hover:not(:disabled) {
+    background: var(--color-teal-deep);
+  }
+  .btn-soft {
+    background: var(--color-mint);
+    color: var(--color-teal);
+  }
+  .btn-soft:hover:not(:disabled) {
+    background: var(--color-mint-2);
+  }
+  .btn-line {
+    box-shadow: inset 0 0 0 1.5px var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn-line:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1.5px var(--color-ink-3);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 0.7rem;
+    font-size: 0.925rem;
+  }
+  .btn-lg {
+    min-height: 3.6rem;
+    padding-inline: 1.75rem;
+    font-size: 1.1rem;
+  }
+  .link {
+    color: var(--color-teal);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--color-mint-2);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Form controls ------------------------------------------------------- */
+  .control {
+    display: block;
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.6rem 0.95rem;
+    border: 1.5px solid #dccdd1;
+    border-radius: 0.8rem;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .control:hover {
+    border-color: var(--color-ink-3);
+  }
+  .control:focus-visible {
+    outline: none;
+    border-color: var(--color-teal);
+    box-shadow: 0 0 0 3px var(--color-mint-2);
+  }
+  .control::placeholder {
+    color: #8f7b80;
+  }
+  select.control {
+    appearance: none;
+    padding-inline-end: 2.6rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%235c454b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    text-overflow: ellipsis;
+  }
+  [dir="rtl"] select.control {
+    background-position: left 1rem center;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 0.95rem;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--color-line);
+    font-weight: 500;
+    transition:
+      background-color 0.15s,
+      color 0.15s,
+      box-shadow 0.15s;
+  }
+  .chip:hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-ink-3);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--color-ink);
+    box-shadow: none;
+    color: #fff;
+  }
+
+  /* The blood bag: every quantity on the platform is a bag being filled. -- */
+  .bag {
+    display: block;
+    flex: none;
+    overflow: visible;
+  }
+  .bag-ports {
+    fill: none;
+    stroke: var(--color-crimson-soft);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .bag-body {
+    fill: #fff;
+    stroke: var(--color-crimson-soft);
+    stroke-width: 2.5;
+  }
+  .bag-fill {
+    fill: var(--color-crimson);
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .bag-slot {
+    stroke: var(--color-crimson-soft);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  .bag[data-state="way"] .bag-fill {
+    fill: var(--color-crimson-soft);
+    clip-path: inset(52% 0 0 0);
+    animation: bob 3.2s ease-in-out infinite;
+  }
+  .bag[data-state="way"] :is(.bag-body, .bag-ports) {
+    stroke: var(--color-crimson);
+  }
+  .bag[data-state="done"] .bag-fill {
+    clip-path: inset(0 0 0 0);
+  }
+  .bag[data-state="done"] :is(.bag-body, .bag-ports) {
+    stroke: var(--color-crimson);
+  }
+  .bag[data-state="done"] .bag-slot {
+    stroke: #fff;
+  }
+  .bag[data-level] :is(.bag-body, .bag-ports, .bag-slot) {
+    stroke: var(--level);
+  }
+  .bag[data-level] .bag-fill {
+    fill: var(--level);
+  }
+  .bag[data-level="critical"] {
+    --level: var(--color-crimson);
+  }
+  .bag[data-level="critical"] .bag-fill {
+    clip-path: inset(82% 0 0 0);
+  }
+  .bag[data-level="low"] {
+    --level: var(--color-honey);
+  }
+  .bag[data-level="low"] .bag-fill {
+    clip-path: inset(56% 0 0 0);
+  }
+  .bag[data-level="stable"] {
+    --level: var(--color-teal-soft);
+  }
+  .bag[data-level="stable"] .bag-fill {
+    clip-path: inset(10% 0 0 0);
+  }
+
+  .radar-ring {
+    animation: ping-ring 3.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

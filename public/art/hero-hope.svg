@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1411" height="952" viewBox="0 0 1411 952"><rect width="1411" height="952" fill="#fff"/><defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FDF1F3"/><stop offset="1" stop-color="#E8F4F2"/></linearGradient>
+    </defs>
+    <rect width="1411" height="952" fill="url(#g)"/>
+    <circle cx="210" cy="190" r="150" fill="#fff" opacity=".55"/>
+    <circle cx="1210" cy="780" r="210" fill="#C4E2DD" opacity=".6"/>
+    <path d="M0 760q350-90 700 0t711-20v212H0Z" fill="#fff" opacity=".75"/>
+    <!-- donor chair -->
+    <rect x="330" y="430" width="340" height="260" rx="60" fill="#0F766E" opacity=".16"/>
+    <rect x="360" y="610" width="300" height="80" rx="40" fill="#0B4F4A"/>
+    <rect x="400" y="700" width="28" height="120" rx="14" fill="#2A1419" opacity=".7"/>
+    <rect x="610" y="700" width="28" height="120" rx="14" fill="#2A1419" opacity=".7"/>
+    
+  <g transform="translate(520 330) scale(1.45 1.45)">
+    <path d="M-44 210c0-58 20-96 58-96s58 38 58 96" fill="#C93756"/>
+    <rect x="-16" y="96" width="32" height="34" rx="12" fill="#E8B28E"/>
+    <circle cx="0" cy="58" r="52" fill="#E8B28E"/>
+    <path d="M-52 54c-4-42 20-66 54-66 34 0 55 22 52 60-10-18-24-28-52-28-28 0-42 12-54 34Z" fill="#2A1419"/>
+    <circle cx="-18" cy="60" r="4" fill="#2A1419"/><circle cx="18" cy="60" r="4" fill="#2A1419"/>
+    <path d="M-16 82q16 14 32 0" fill="none" stroke="#A62643" stroke-width="4" stroke-linecap="round"/>
+  </g>
+    <!-- donor extended arm -->
+    <path d="M600 520q110-10 190-20" fill="none" stroke="#E8B28E" stroke-width="42" stroke-linecap="round"/>
+    <circle cx="800" cy="500" r="22" fill="#E8B28E"/>
+    <!-- nurse -->
+    
+  <g transform="translate(1010 320) scale(-1.38 1.38)">
+    <path d="M-44 210c0-58 20-96 58-96s58 38 58 96" fill="#0F766E"/>
+    <rect x="-16" y="96" width="32" height="34" rx="12" fill="#D99A74"/>
+    <circle cx="0" cy="58" r="52" fill="#D99A74"/>
+    <path d="M-52 54c-4-42 20-66 54-66 34 0 55 22 52 60-10-18-24-28-52-28-28 0-42 12-54 34Z" fill="#3B2429"/>
+    <circle cx="-18" cy="60" r="4" fill="#2A1419"/><circle cx="18" cy="60" r="4" fill="#2A1419"/>
+    <path d="M-16 82q16 14 32 0" fill="none" stroke="#A62643" stroke-width="4" stroke-linecap="round"/>
+  </g>
+    <path d="M930 520q-70 10-110 0" fill="none" stroke="#D99A74" stroke-width="40" stroke-linecap="round"/>
+    <circle cx="815" cy="520" r="20" fill="#D99A74"/>
+    <!-- clipboard -->
+    <rect x="840" y="505" width="96" height="120" rx="14" fill="#fff" stroke="#0F766E" stroke-width="6" transform="rotate(8 888 565)"/>
+    <path d="M865 545h48M865 570h40M865 595h44" stroke="#0F766E" stroke-width="5" stroke-linecap="round" transform="rotate(8 888 565)"/>
+    <!-- floating blood bag & heart -->
+    <g transform="translate(180 260) rotate(-10)">
+      <path d="M35 100v18M75 100v18" stroke="#C93756" stroke-width="7" stroke-linecap="round"/>
+      <path d="M17 55v6M31 55v6M10 6h28a8 8 0 0 1 8 8v28a12 12 0 0 1-12 12H14A12 12 0 0 1 2 42V14a8 8 0 0 1 8-8Z" fill="#fff" stroke="#C93756" stroke-width="5"/>
+      <path d="M7 48h42v44a12 12 0 0 1-12 12H19A12 12 0 0 1 7 92Z" fill="#C93756"/>
+    </g>
+    <path d="M1180 250c0-24 34-34 46-12 12-22 46-12 46 12 0 30-46 58-46 58s-46-28-46-58Z" fill="#C93756" opacity=".9"/>
+    <circle cx="180" cy="620" r="11" fill="#0F766E" opacity=".45"/>
+    <circle cx="1220" cy="420" r="8" fill="#C93756" opacity=".45"/>
+  <style>
+      .pulse{transform-origin:200px 300px;animation:p 3.4s ease-in-out infinite}
+      @keyframes p{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
+      @media (prefers-reduced-motion: reduce){.pulse{animation:none}}
+    </style>
+    <circle class="pulse" cx="200" cy="300" r="14" fill="#C93756" opacity=".5"/></svg>

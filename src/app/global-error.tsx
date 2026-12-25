@@ -16,10 +16,10 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
         }}
       >
         <main style={{ padding: 24, maxWidth: 460, textAlign: "center", lineHeight: 1.8 }}>
-          <h1 style={{ fontSize: 28 }}>حياة DZ غير متاحة مؤقتًا</h1>
-          <p>نعمل على إعادتها. للطوارئ اتصل بالحماية المدنية: 14 أو 1021.</p>
+          <h1 style={{ fontSize: 28 }}>???? DZ ??? ????? ??????</h1>
+          <p>???? ??? ???????. ??????? ???? ???????? ???????: 14 ?? 1021.</p>
           <p lang="fr" dir="ltr">
-            HayatDZ est momentanément indisponible. Urgence : Protection civile, 14 ou 1021.
+            HayatDZ est momentan?ment indisponible. Urgence : Protection civile, 14 ou 1021.
           </p>
           <button
             type="button"
@@ -36,7 +36,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
               cursor: "pointer",
             }}
           >
-            أعد المحاولة / Réessayer
+            ??? ???????? / R?essayer
           </button>
         </main>
       </body>

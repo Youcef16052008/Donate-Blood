@@ -133,16 +133,18 @@ const fr: Common = {
   },
 };
 
-export const common: Record<Locale, Common> = { ar, fr };
+const en: typeof ar = { ...fr };
+export const common: Record<Locale, Common> = { ar, fr, en };
 
 export const errorText = (locale: Locale, code: string) => common[locale].errors[code] ?? common[locale].errors.server;
 
 /** One wording for the inbox and for the push notification. */
 export function alertText(locale: Locale, kind: string, p: AlertPayload): { title: string; body: string } {
   const isAr = locale === "ar";
+  const isEn = locale === "en";
   const type = p.bloodType ? showType(p.bloodType) : "";
-  const place = isAr ? (p.placeAr ?? "") : (p.placeFr ?? "");
-  const org = isAr ? (p.orgAr ?? "") : (p.orgFr ?? "");
+  const place = isAr ? (p.placeAr ?? "") : (p.placeFr ?? p.placeAr ?? "");
+  const org = isAr ? (p.orgAr ?? "") : (p.orgFr ?? p.orgAr ?? "");
   const km = p.km ?? 0;
   switch (kind) {
     case "case_match":

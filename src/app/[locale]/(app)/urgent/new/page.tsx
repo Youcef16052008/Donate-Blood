@@ -13,6 +13,10 @@ const copy = {
     title: "Demander du sang pour un patient",
     lead: "Remplissez ce que vous savez. Le formulaire marche même sans internet : la demande part dès le retour du réseau.",
   },
+  en: {
+    title: "Demander du sang pour un patient",
+    lead: "Remplissez ce que vous savez. Le formulaire marche même sans internet : la demande part dès le retour du réseau.",
+  }
 };
 
 type Props = { params: Promise<{ locale: string }> };

@@ -61,6 +61,25 @@ const copy = {
     },
     filters: "Filtrer les cas",
   },
+  en: {
+    mine: "Mon groupe",
+    any: "Tous les groupes",
+    all: "Tout",
+    verified: "Vérifiés seulement",
+    open: (n: number) => (n === 0 ? "Aucun cas ouvert" : `${n} cas ouvert${n > 1 ? "s" : ""}`),
+    updated: "Mis à jour à",
+    saved: "Copie enregistrée de",
+    none: "Personne n'attend ici pour le moment",
+    noneBody: "C'est une bonne nouvelle. Élargissez à d'autres wilayas, ou activez les alertes pour être prévenu au premier besoin.",
+    nearTitle: (w: string) => `Aucun cas à ${w}. Voici les plus proches de vous`,
+    reset: "Toutes les wilayas",
+    alerts: "Me prévenir",
+    from: {
+      covered: "Alhamdulillah, ce cas est couvert, merci. Ces patients de la même wilaya ou des wilayas voisines ont encore besoin de vous.",
+      closed: "Alhamdulillah, ce cas n'est plus ouvert. Ces patients de la même wilaya ou des wilayas voisines ont encore besoin de vous.",
+    },
+    filters: "Filtrer les cas",
+  }
 };
 
 type Filters = { wilaya: number | null; mine: BloodType | null; component: BloodComponent | null; verified: boolean };

@@ -7,6 +7,7 @@ import type { DriveView } from "@/lib/types";
 const copy = {
   ar: { joined: (n: number, of: number) => `${n} من ${of} مسجّلون`, from: "من", to: "إلى", comma: "،" },
   fr: { joined: (n: number, of: number) => `${n} inscrits sur ${of}`, from: "de", to: "à", comma: "," },
+  en: { joined: (n: number, of: number) => `${n} inscrits sur ${of}`, from: "de", to: "à", comma: "," }
 };
 
 export function DriveCard({ d, locale }: { d: DriveView; locale: Locale }) {

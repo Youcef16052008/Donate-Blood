@@ -22,6 +22,12 @@ const copy = {
     noneBody: "Inscrivez votre club, association ou établissement pour vérifier les cas et publier des collectes.",
     join: "Inscrire notre équipe",
   },
+  en: {
+    title: "Espace équipe",
+    none: "Réservé aux équipes vérifiées",
+    noneBody: "Inscrivez votre club, association ou établissement pour vérifier les cas et publier des collectes.",
+    join: "Inscrire notre équipe",
+  }
 };
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 

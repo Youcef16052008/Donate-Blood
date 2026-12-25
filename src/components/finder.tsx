@@ -10,6 +10,7 @@ import { WilayaSelect } from "./ui";
 const copy = {
   ar: { type: "زمرة دمي", unknown: "لا أعرفها", wilaya: "ولايتي", all: "كل الولايات", go: "أرني من يحتاجني" },
   fr: { type: "Mon groupe", unknown: "Je ne sais pas", wilaya: "Ma wilaya", all: "Toutes les wilayas", go: "Voir qui a besoin de moi" },
+  en: { type: "Mon groupe", unknown: "Je ne sais pas", wilaya: "Ma wilaya", all: "Toutes les wilayas", go: "Voir qui a besoin de moi" }
 };
 
 export function Finder({ wilayas }: { wilayas: WilayaView[] }) {

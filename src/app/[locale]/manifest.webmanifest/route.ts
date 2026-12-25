@@ -15,6 +15,13 @@ const copy = {
     post: "Demander du sang",
     centres: "Centres de sang",
   },
+  en: {
+    name: "HayatDZ",
+    description: "Qui a besoin de votre groupe sanguin dans votre wilaya",
+    urgent: "Cas urgents",
+    post: "Demander du sang",
+    centres: "Centres de sang",
+  }
 };
 
 export async function GET(_req: Request, { params }: { params: Promise<{ locale: string }> }) {

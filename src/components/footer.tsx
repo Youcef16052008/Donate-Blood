@@ -42,6 +42,26 @@ const copy = {
     sources:
       "Données hospitalières : contributeurs OpenStreetMap (licence ODbL). Numérotation des wilayas : décret présidentiel 26-206. Intervalles de don : Agence nationale du sang. Le médecin du centre décide de l'aptitude de chaque donneur.",
   },
+  en: {
+    line: "Soyez l'espoir que quelqu'un attend.",
+    danger: "Danger de mort immédiat ? Appelez la Protection civile",
+    or: "ou",
+    give: "Pour les donneurs",
+    help: "Familles et équipes",
+    about: "La plateforme",
+    links: {
+      urgent: "Cas urgents",
+      eligibility: "Puis-je donner ?",
+      centres: "Centres de sang",
+      drives: "Collectes",
+      post: "Demander du sang",
+      join: "Rejoindre comme équipe vérifiée",
+      clubs: "Classement des clubs",
+      privacy: "Vie privée et droits",
+    },
+    sources:
+      "Données hospitalières : contributeurs OpenStreetMap (licence ODbL). Numérotation des wilayas : décret présidentiel 26-206. Intervalles de don : Agence nationale du sang. Le médecin du centre décide de l'aptitude de chaque donneur.",
+  }
 };
 
 export function Footer({ locale }: { locale: Locale }) {

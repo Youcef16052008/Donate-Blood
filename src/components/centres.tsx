@@ -60,6 +60,27 @@ const copy = {
     stockTitle: "Stock de sang",
     tile: { crimson: "Pénurie critique", honey: "Stock faible", teal: "Stock stable", none: "Pas encore de données" },
   },
+  en: {
+    near: "Près de moi",
+    nearTitle: "Les plus proches de vous",
+    locating: "Localisation",
+    denied: "Position introuvable. Choisissez votre wilaya dans la liste.",
+    kinds: { all: "Tout", cts: "Centres de transfusion", hospital: "Hôpitaux" },
+    count: (n: number) => `${n} lieu${n > 1 ? "x" : ""}`,
+    none: (w: string) => `Aucun centre référencé à ${w} pour l'instant. Voici les plus proches.`,
+    openNow: "Ouvert maintenant",
+    closedNow: "Fermé maintenant",
+    always: "Ouvert jour et nuit",
+    unknown: "Horaires non confirmés. Appelez avant de vous déplacer.",
+    ramadan: "Horaires du Ramadan",
+    unverified: "Annuaire public, pas encore confirmé par le centre",
+    updated: "Stock mis à jour",
+    route: "Itinéraire",
+    call: "Appeler",
+    noStock: "Pas encore de données de stock pour ce centre.",
+    stockTitle: "Stock de sang",
+    tile: { crimson: "Pénurie critique", honey: "Stock faible", teal: "Stock stable", none: "Pas encore de données" },
+  }
 };
 
 export function StockGauge({ stock, locale }: { stock: CentreView["stock"]; locale: Locale }) {

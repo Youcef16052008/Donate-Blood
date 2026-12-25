@@ -20,6 +20,11 @@ const copy = {
     title: (t: string, p: string) => `Sang ${t} demandé, ${p}`,
     text: (bags: string, w: string) => `${bags} à trouver à ${w}. Si votre groupe convient, ouvrez la page et dites « Je suis en route ».`,
   },
+  en: {
+    back: "Tous les cas ouverts",
+    title: (t: string, p: string) => `Sang ${t} demandé, ${p}`,
+    text: (bags: string, w: string) => `${bags} à trouver à ${w}. Si votre groupe convient, ouvrez la page et dites « Je suis en route ».`,
+  }
 };
 
 type Props = { params: Promise<{ locale: string; id: string }> };

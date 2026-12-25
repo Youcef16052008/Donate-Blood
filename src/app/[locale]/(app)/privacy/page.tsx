@@ -72,6 +72,46 @@ const copy = {
     ],
     law: "Ces règles suivent la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée par la loi 25-11. Le traitement de données de santé à l'échelle nationale exige une autorisation préalable de l'ANPDP, à obtenir avant tout lancement réel.",
   },
+  en: {
+    title: "Vie privée et droits",
+    lead: "Un groupe sanguin est une donnée de santé sensible. Voici ce que nous gardons, qui le voit, et comment garder la main.",
+    parts: [
+      [
+        "Ce que nous gardons",
+        [
+          "Votre numéro, uniquement pour vous connecter",
+          "Votre nom, groupe, sexe, commune et date du dernier don",
+          "Vos demandes, vos messages et les bons de sang que vous joignez",
+        ],
+      ],
+      [
+        "Qui le voit",
+        [
+          "Votre numéro n'apparaît dans aucune liste, ni aux donneurs ni aux familles",
+          "L'hôpital et la famille voient votre prénom et votre groupe une fois que vous êtes en route",
+          "Le numéro de la famille n'est donné qu'à un donneur engagé et à l'équipe qui vérifie le cas, et chaque accès est journalisé",
+          "Les bons s'ouvrent par un lien de cinq minutes, réservé à une équipe vérifiée de votre wilaya",
+        ],
+      ],
+      [
+        "Ce que nous ne faisons pas",
+        [
+          "Aucune vente de données, aucune publicité",
+          "Aucun suivi de position : la commune choisie nous suffit",
+          "Vos réponses au test d'aptitude ne quittent pas votre téléphone",
+        ],
+      ],
+      [
+        "Vos droits",
+        [
+          "Téléchargez toutes vos données en un fichier depuis votre compte",
+          "Corrigez vos informations ou coupez les alertes quand vous voulez",
+          "Supprimez votre compte d'un geste : demandes et messages disparaissent avec lui",
+        ],
+      ],
+    ],
+    law: "Ces règles suivent la loi 18-07 relative à la protection des personnes physiques dans le traitement des données à caractère personnel, modifiée par la loi 25-11. Le traitement de données de santé à l'échelle nationale exige une autorisation préalable de l'ANPDP, à obtenir avant tout lancement réel.",
+  }
 };
 type Props = { params: Promise<{ locale: string }> };
 

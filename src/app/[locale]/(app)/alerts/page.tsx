@@ -5,7 +5,7 @@ import { isLocale } from "@/lib/locale";
 import { pageViewer } from "@/server/auth";
 import { inbox } from "@/server/stats";
 
-const title = { ar: "التنبيهات", fr: "Alertes" };
+const title = { ar: "التنبيهات", fr: "Alertes", en: "Alerts" };
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

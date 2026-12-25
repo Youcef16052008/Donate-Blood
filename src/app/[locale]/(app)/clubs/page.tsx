@@ -27,6 +27,16 @@ const copy = {
     join: "Ajoutez votre club au classement",
     cta: "Inscrire notre équipe",
   },
+  en: {
+    title: "Les clubs qui comptent",
+    lead: "Le classement se calcule à partir des billets scannés en collecte et des cas vérifiés sur les 30 derniers jours.",
+    donated: "Dons",
+    welcomed: "Donneurs accueillis",
+    verified: "Cas vérifiés",
+    team: "Équipe",
+    join: "Ajoutez votre club au classement",
+    cta: "Inscrire notre équipe",
+  }
 };
 type Props = { params: Promise<{ locale: string }> };
 

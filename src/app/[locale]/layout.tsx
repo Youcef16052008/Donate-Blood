@@ -20,44 +20,54 @@ import { activeBroadcast } from "@/server/stats";
 
 const copy = {
   ar: {
-    title: "حياة DZ | التبرّع بالدم في 69 ولاية",
-    description: "اعرف من يحتاج زمرة دمك الآن في ولايتك، وأقرب مركز نقل دم إليك، وتابع كل حالة إلى أن تكتمل أكياسها.",
-    skip: "انتقل إلى المحتوى",
-    demo: "نسخة تجريبية: الحالات والمخزون والنوادي أمثلة غير حقيقية.",
-    demoTry: "جرّب بحساب جاهز",
-    respond: "من يحتاجني؟",
+    title: "???? DZ | ??????? ????? ?? 69 ?????",
+    description: "???? ?? ????? ???? ??? ???? ?? ??????? ????? ???? ??? ?? ????? ????? ?? ???? ??? ?? ????? ???????.",
+    skip: "????? ??? ???????",
+    demo: "???? ???????: ??????? ???????? ???????? ????? ??? ??????.",
+    demoTry: "???? ????? ????",
+    respond: "?? ????????",
   },
   fr: {
     title: "HayatDZ | Le don de sang dans les 69 wilayas",
     description:
-      "Voyez qui a besoin de votre groupe sanguin maintenant, trouvez le centre le plus proche et suivez chaque cas jusqu'à la dernière poche.",
+      "Voyez qui a besoin de votre groupe sanguin maintenant, trouvez le centre le plus proche et suivez chaque cas jusqu'? la derni?re poche.",
     skip: "Aller au contenu",
-    demo: "Version de démonstration : cas, stocks et clubs sont des exemples fictifs.",
-    demoTry: "Essayer un compte prêt",
+    demo: "Version de d?monstration : cas, stocks et clubs sont des exemples fictifs.",
+    demoTry: "Essayer un compte pr?t",
     respond: "Qui a besoin de moi ?",
   },
-};
+  en: {
+    title: "HayatDZ | Blood donation across 69 wilayas",
+    description:
+      "See who needs your blood type now, find the nearest blood center, and follow each case until every bag is covered.",
+    skip: "Skip to content",
+    demo: "Demo version: cases, stock levels, and clubs are sample data.",
+    demoTry: "Try a ready account",
+    respond: "Who needs me?",
+  },
+} as const;
 
 type Props = { children: ReactNode; params: Promise<{ locale: string }> };
 
-export const viewport: Viewport = { themeColor: "#C93756", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = copy[locale];
+  const ogLocale = locale === "ar" ? "ar_DZ" : locale === "fr" ? "fr_DZ" : "en_US";
   return {
     metadataBase: new URL(originOf(await headers())),
-    title: { default: t.title, template: locale === "ar" ? "%s | حياة DZ" : "%s | HayatDZ" },
+    title: { default: t.title, template: locale === "ar" ? "%s | ???? DZ" : "%s | HayatDZ" },
     description: t.description,
     applicationName: "HayatDZ",
     manifest: `/${locale}/manifest.webmanifest`,
-    appleWebApp: { capable: true, title: locale === "ar" ? "حياة DZ" : "HayatDZ", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: locale === "ar" ? "???? DZ" : "HayatDZ", statusBarStyle: "default" },
     formatDetection: { telephone: false },
     openGraph: {
       type: "website",
       siteName: "HayatDZ",
-      locale: locale === "ar" ? "ar_DZ" : "fr_DZ",
+      locale: ogLocale,
       title: t.title,
       description: t.description,
       images: [`/api/story/site/home?l=${locale}&format=og`],
@@ -65,6 +75,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: { card: "summary_large_image" },
   };
 }
+
+const themeBoot = `(()=>{try{var s=localStorage.getItem('hayatdz-theme');var d=s==='dark'||(s!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#0b1120':'#ffffff');}catch(e){}})();`;
 
 export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
@@ -74,7 +86,11 @@ export default async function LocaleLayout({ children, params }: Props) {
   const [broadcast, removed] = await Promise.all([activeBroadcast(viewer), getSetting("demo_removed")]);
 
   return (
-    <html lang={locale} dir={dirOf(locale)}>
+    <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+        <meta name="theme-color" content="#ffffff" />
+      </head>
       <body className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] antialiased xl:pb-0">
         <Providers locale={locale} viewer={toLite(viewer)} serverNow={new Date().getTime()}>
           <a href="#content" className="btn btn-teal sr-only start-4 top-3 z-50 focus:not-sr-only focus:fixed focus:px-5 focus:py-3">

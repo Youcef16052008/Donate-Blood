@@ -28,6 +28,17 @@ const copy = {
     ],
     ok: "Compris, merci",
   },
+  en: {
+    open: "C'est quoi les plaquettes ?",
+    title: "Plaquettes par aphérèse · 30 secondes",
+    lead: "Les plaquettes ne sont pas du sang total : ce sont de petites cellules qui aident le sang à coaguler.",
+    points: [
+      "Une machine sépare vos plaquettes et vous rend les autres composants. La séance dure environ une heure et demie.",
+      "Les patients en oncologie, en hématologie et les enfants en ont urgemment besoin : les traitements font baisser leurs plaquettes.",
+      "Comme le reste de votre sang vous est rendu, vous récupérez plus vite qu'après un don de sang total.",
+    ],
+    ok: "Compris, merci",
+  }
 };
 
 /** Dismissible 30-second bilingual apheresis explainer on platelet urgent cases. */

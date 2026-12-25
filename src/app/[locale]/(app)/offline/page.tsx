@@ -24,6 +24,16 @@ const copy = {
       ["/urgent/new", "Écrire une demande, envoyée au retour du réseau"],
     ],
   },
+  en: {
+    title: "Pas de réseau",
+    body: "Cette page n'est pas enregistrée sur votre téléphone. Celles-ci marchent sans internet :",
+    links: [
+      ["/urgent", "Derniers cas urgents enregistrés"],
+      ["/centres", "Annuaire des centres des 69 wilayas"],
+      ["/eligibility", "Puis-je donner ?"],
+      ["/urgent/new", "Écrire une demande, envoyée au retour du réseau"],
+    ],
+  }
 };
 
 export default async function OfflinePage({ params }: { params: Promise<{ locale: string }> }) {

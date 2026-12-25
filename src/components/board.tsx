@@ -19,6 +19,7 @@ const TONE = {
 const copy = {
   ar: { label: "خريطة الولايات الـ69", hint: "المس ولاية لرؤية التفاصيل" },
   fr: { label: "Carte des 69 wilayas", hint: "Touchez une wilaya pour voir le détail" },
+  en: { label: "Carte des 69 wilayas", hint: "Touchez une wilaya pour voir le détail" }
 };
 
 /** Algeria as 69 equal tiles, so El Meniaa is as easy to reach as Alger. */

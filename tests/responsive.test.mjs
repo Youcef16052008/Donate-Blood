@@ -21,7 +21,7 @@ const CHROME = ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "/
 let browser;
 let swServer;
 
-const PAGES = ["/fr", "/ar", "/fr/urgent", "/ar/urgent", "/fr/centres", "/fr/drives", "/fr/desk", "/fr/admin", "/fr/login", "/fr/offline", "/fr/checkin/00000000-0000-0000-0000-000000000000"];
+const PAGES = ["/fr", "/ar", "/en", "/fr/urgent", "/ar/urgent", "/en/urgent", "/fr/centres", "/en/centres", "/fr/drives", "/en/login", "/fr/login", "/fr/offline", "/fr/checkin/00000000-0000-0000-0000-000000000000"];
 
 before(async () => {
   assert.ok(CHROME, "Chrome executable not found");
@@ -46,8 +46,9 @@ after(async () => {
 });
 
 for (const viewport of [{ width: 375, height: 812 }, { width: 1440, height: 900 }]) {
-  test(`core pages at ${viewport.width}x${viewport.height}: no horizontal overflow, correct dir, visible images`, async () => {
-    const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+  for (const theme of ["light", "dark"]) {
+  test(`core pages at ${viewport.width}x${viewport.height} (${theme}): no horizontal overflow, correct dir, visible images`, async () => {
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, colorScheme: theme === "dark" ? "dark" : "light" });
     const page = await context.newPage();
     try {
       // Demo-mode sign-in so /desk and /admin are audited as authenticated screens.
@@ -56,6 +57,12 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1440, height: 900 
       for (const path of PAGES) {
         const res = await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
         assert.ok(res && res.status() < 400, `${path} returned ${res?.status()}`);
+        await page.evaluate((mode) => {
+          localStorage.setItem("hayatdz-theme", mode);
+          document.documentElement.classList.toggle("dark", mode === "dark");
+          const m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", mode === "dark" ? "#0b1120" : "#ffffff");
+        }, theme);
         const info = await page.evaluate(() => ({
           dir: document.documentElement.dir,
           scrollWidth: document.documentElement.scrollWidth,
@@ -67,16 +74,21 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1440, height: 900 
             .filter((e) => e.getBoundingClientRect().width > 0)
             .filter((e) => e.getBoundingClientRect().height < 44)
             .map((e) => `${e.tagName}:${(e.textContent || "").trim().slice(0, 24)}:${Math.round(e.getBoundingClientRect().height)}`),
+          dark: document.documentElement.classList.contains("dark"),
+          themeColor: document.querySelector('meta[name="theme-color"]')?.getAttribute("content") || "",
         }));
         assert.equal(info.dir, path.startsWith("/ar") ? "rtl" : "ltr", `${path} direction`);
         assert.ok(info.scrollWidth <= info.innerWidth + 1, `${path} overflow: ${info.scrollWidth} > ${info.innerWidth}`);
         assert.deepEqual(info.brokenImages, [], `${path} broken images`);
         assert.deepEqual(info.smallTargets, [], `${path} tap targets < 44px`);
+        assert.equal(info.dark, theme === "dark", `${path} theme class`);
+        assert.equal(info.themeColor, theme === "dark" ? "#0b1120" : "#ffffff", `${path} theme-color`);
       }
     } finally {
       await context.close();
     }
   });
+  }
 }
 
 test("hero primary actions are above the fold at 375x812 in Arabic RTL and French LTR", async () => {

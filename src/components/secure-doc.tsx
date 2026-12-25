@@ -9,6 +9,7 @@ import { Dialog, Spinner } from "./ui";
 const note = {
   ar: "رابط يعمل خمس دقائق، لك وحدك. سُجّل اطلاعك في سجل التدقيق.",
   fr: "Lien valable cinq minutes, pour vous seul. Cette ouverture est notée au journal d'audit.",
+  en: "A five-minute link, for you only. This access is recorded in the audit log.",
 };
 
 /** Opens a private document through a short-lived signed link. */

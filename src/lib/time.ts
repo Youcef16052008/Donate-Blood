@@ -10,10 +10,12 @@ export const algiers = (d: Date) => new Date(d.getTime() + 3_600_000);
 const MONTHS = {
   ar: ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
   fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 } as const;
 const DAYS = {
   ar: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
   fr: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
 } as const;
 
 const two = (n: number) => String(n).padStart(2, "0");
@@ -41,13 +43,16 @@ function span(ms: number, locale: Locale) {
   if (h < 48) return locale === "ar" ? `${h} سا` : `${h} h`;
   const days = Math.round(h / 24);
   if (locale === "fr") return `${days} j`;
+  if (locale === "en") return `${days} d`;
   return days === 2 ? "يومين" : days <= 10 ? `${days} أيام` : `${days} يومًا`;
 }
 
 export function timeAgo(value: Date | string, now: number, locale: Locale) {
   const ms = now - asDate(value).getTime();
-  if (ms < 60_000) return locale === "ar" ? "الآن" : "à l'instant";
-  return locale === "ar" ? `منذ ${span(ms, locale)}` : `il y a ${span(ms, locale)}`;
+  if (ms < 60_000) return locale === "ar" ? "الآن" : locale === "en" ? "just now" : "à l'instant";
+  if (locale === "ar") return `منذ ${span(ms, locale)}`;
+  if (locale === "en") return `${span(ms, locale)} ago`;
+  return `il y a ${span(ms, locale)}`;
 }
 
 export function timeLeft(value: Date | string, now: number, locale: Locale) {

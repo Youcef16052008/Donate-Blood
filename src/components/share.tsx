@@ -39,6 +39,22 @@ const copy = {
     prideCta: "Partager ma carte",
     initial: "Afficher l'initiale de mon prénom (facultatif)",
   },
+  en: {
+    share: "Partager",
+    title: "Carte prête pour vos stories",
+    body: "Format 9:16 pour Instagram, WhatsApp et TikTok. Si le cas est couvert entre-temps, le code mène vers ceux qui attendent encore dans la même wilaya.",
+    send: "Partager l'image",
+    whatsapp: "Envoyer le lien sur WhatsApp",
+    download: "Télécharger l'image",
+    copy: "Copier le lien",
+    copied: "Lien copié",
+    language: "Langue de la carte",
+    alt: "Carte à partager",
+    pride: "Votre carte de remerciement",
+    prideBody: "Format 9:16, sans aucune donnée personnelle. Partagez-la pour inspirer d'autres donneurs.",
+    prideCta: "Partager ma carte",
+    initial: "Afficher l'initiale de mon prénom (facultatif)",
+  }
 };
 
 export function ShareButton({

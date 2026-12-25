@@ -27,6 +27,16 @@ const copy = {
     noTicket: "Aucune collecte ne correspond à ce code.",
     back: "Toutes les collectes",
   },
+  en: {
+    title: "Enregistrer un donneur",
+    privateTitle: "Billet de collecte de sang",
+    privateBody:
+      "Ce code correspond au billet d'un donneur. Aucune donnée personnelle n'est affichée hors de l'équipe vérifiée de la collecte.",
+    signIn: "Connexion de l'équipe",
+    notStaff: "Ce compte ne fait pas partie de l'équipe de cette collecte.",
+    noTicket: "Aucune collecte ne correspond à ce code.",
+    back: "Toutes les collectes",
+  }
 };
 
 type Props = { params: Promise<{ locale: string; token: string }> };

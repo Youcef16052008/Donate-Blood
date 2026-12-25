@@ -153,6 +153,18 @@ const words = {
     tagline: "Soyez l'espoir que quelqu'un attend",
     site: "Qui a besoin de votre groupe, dans les 69 wilayas",
   },
+  en: {
+    need: "Donors needed now",
+    missing: (n: string, of: number) => `${n} of ${of} bags still needed`,
+    covered: "All bags are covered, thank you",
+    scan: "Scan and say: I'm on my way",
+    scanDrive: "Scan to save your spot",
+    verified: "Verified case",
+    community: "Community request",
+    drive: "Blood drive",
+    tagline: "Be the hope someone is waiting for",
+    site: "Who needs your blood type across 69 wilayas",
+  },
 };
 
 function pill(label: string, cx: number, y: number, ink: string) {

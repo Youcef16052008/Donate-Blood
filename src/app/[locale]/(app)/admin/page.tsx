@@ -7,7 +7,7 @@ import { pendingOrgs, verifiedOrgs } from "@/server/orgs";
 import { currentSeason, getSetting } from "@/server/settings";
 import { auditTrail, kpis, listWilayas, openReports } from "@/server/stats";
 
-const title = { ar: "الإدارة", fr: "Administration" };
+const title = { ar: "الإدارة", fr: "Administration", en: "Admin" };
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

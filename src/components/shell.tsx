@@ -8,27 +8,29 @@ import { common, errorText } from "@/i18n/common";
 import { otherLocale, type Locale } from "@/lib/locale";
 import { api, flushQueue, localDb, useOnline, usePoll, useQueue } from "@/lib/offline";
 import { Logo } from "./bag";
+import { ThemeToggle } from "./theme-toggle";
 import { useApp } from "./providers";
 
 const copy = {
   ar: {
-    urgent: "الحالات العاجلة",
+    urgent: "الحالات المستعجلة",
     centres: "مراكز الدم",
     drives: "حملات التبرّع",
     eligibility: "هل يمكنني التبرّع؟",
     clubs: "النوادي",
-    post: "أطلب دمًا",
+    post: "انشر حالة",
     me: "حسابي",
-    desk: "مكتب العمل",
+    desk: "منصة العمل",
     admin: "الإدارة",
     alerts: "التنبيهات",
     signIn: "دخول",
     home: "الرئيسية",
-    tabs: { urgent: "عاجل", centres: "المراكز", post: "أطلب دمًا", drives: "الحملات", me: "حسابي" },
-    main: "التنقل الرئيسي",
-    offline: "وضع عدم الاتصال — بيانات محفوظة. ما تراه محفوظ على هاتفك.",
-    waiting: (n: number) => `${n === 1 ? "إجراء واحد ينتظر" : n === 2 ? "إجراءان ينتظران" : `${n} إجراءات تنتظر`} الشبكة`,
-    fresh: "وصلك تنبيه جديد.",
+    theme: "تغيير المظهر",
+    tabs: { urgent: "مستعجل", centres: "المراكز", post: "انشر حالة", drives: "الحملات", me: "حسابي" },
+    main: "التنقّل الرئيسي",
+    offline: "راك بلا أنترنت — البيانات محفوظة، وأي خطوة تبعثها تتسجل وحدها كي ترجع الكونيكسيون.",
+    waiting: (n: number) => `${n === 1 ? "عملية واحدة تنتظر" : n === 2 ? "عمليتان تنتظران" : `${n} عمليات تنتظر`} الشبكة`,
+    fresh: "وصل تنبيه جديد.",
     failed: "لم يُقبل إجراء محفوظ:",
     discard: "تجاهل",
     sendNow: "أرسل الآن",
@@ -46,36 +48,73 @@ const copy = {
     alerts: "Alertes",
     signIn: "Connexion",
     home: "Accueil",
+    theme: "Changer le thème",
     tabs: { urgent: "Urgent", centres: "Centres", post: "Demander", drives: "Collectes", me: "Compte" },
     main: "Navigation principale",
-    offline: "Mode hors ligne — données en cache. Ce que vous voyez est enregistré sur votre téléphone.",
+    offline: "Mode hors-ligne — données en cache, synchro auto dès le retour de la 4G.",
     waiting: (n: number) => `${n} action${n > 1 ? "s" : ""} en attente du réseau`,
     fresh: "Nouvelle alerte reçue.",
     failed: "Une action enregistrée a été refusée :",
     discard: "Ignorer",
     sendNow: "Envoyer",
   },
+  en: {
+    urgent: "Urgent cases",
+    centres: "Blood centres",
+    drives: "Drives",
+    eligibility: "Can I donate?",
+    clubs: "Clubs",
+    post: "Post urgent need",
+    me: "My account",
+    desk: "Team desk",
+    admin: "Admin",
+    alerts: "Alerts",
+    signIn: "Sign in",
+    home: "Home",
+    theme: "Switch theme",
+    tabs: { urgent: "Urgent", centres: "Centres", post: "Post", drives: "Drives", me: "Account" },
+    main: "Main navigation",
+    offline: "Offline mode — cached data active, actions will auto-sync when online.",
+    waiting: (n: number) => `${n} action${n > 1 ? "s" : ""} waiting for network`,
+    fresh: "New alert received.",
+    failed: "A saved action was refused:",
+    discard: "Dismiss",
+    sendNow: "Send now",
+  },
 };
 
 function LanguageSwitch() {
   const { locale } = useApp();
   const pathname = usePathname();
-  const target: Locale = otherLocale(locale);
-  const href = `/${target}${pathname.replace(/^\/(ar|fr)/, "")}`;
+  const base = pathname.replace(/^\/(ar|fr|en)/, "") || "";
+  const items = [
+    { l: "ar" as const, label: "عربية", lang: "ar" },
+    { l: "fr" as const, label: "FR", lang: "fr" },
+    { l: "en" as const, label: "EN", lang: "en" },
+  ];
   return (
-    <a
-      href={href}
-      hrefLang={target}
-      lang={target}
-      onClick={(e) => {
-        document.cookie = `hz_lang=${target}; path=/; max-age=31536000; samesite=lax`;
-        // Keep the current filters when switching language.
-        e.currentTarget.href = href + window.location.search;
-      }}
-      className="grid h-11 min-w-11 place-items-center rounded-xl px-2.5 font-semibold text-ink-2 hover:bg-rose hover:text-ink"
-    >
-      {target === "fr" ? "FR" : "عربي"}
-    </a>
+    <div className="inline-flex items-center rounded-xl border border-line bg-white p-0.5 text-[13px] font-semibold shadow-sm" aria-label="Language">
+      {items.map((item) => {
+        const active = locale === item.l;
+        return (
+          <a
+            key={item.l}
+            href={`/${item.l}${base}`}
+            hrefLang={item.l}
+            lang={item.lang}
+            onClick={(e) => {
+              document.cookie = `NEXT_LOCALE=${item.l}; path=/; max-age=31536000; samesite=lax`;
+              document.cookie = `hz_lang=${item.l}; path=/; max-age=31536000; samesite=lax`;
+              e.currentTarget.href = `/${item.l}${base}${window.location.search}`;
+            }}
+            aria-current={active ? "true" : undefined}
+            className={`grid min-h-9 min-w-[44px] place-items-center rounded-lg px-2.5 transition-colors duration-200 ${active ? "bg-ink text-white" : "text-ink-2 hover:bg-rose hover:text-ink"}`}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </div>
   );
 }
 
@@ -104,7 +143,7 @@ export function Header() {
   const t = copy[locale];
   const unread = useUnread(viewer?.unread ?? 0, Boolean(viewer));
   const pathname = usePathname();
-  const path = pathname.replace(/^\/(ar|fr)/, "");
+  const path = pathname.replace(/^\/(ar|fr|en)/, "");
   // Teams get their own shortcuts, so the header drops the two links the footer also carries.
   const links = [
     ["/urgent", t.urgent],
@@ -119,7 +158,7 @@ export function Header() {
   ];
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white">
-      <div className="wrap flex h-16 items-center gap-2 lg:h-[4.75rem] lg:gap-5">
+      <div className="wrap flex h-16 items-center gap-2 lg:h-[4.75rem] lg:gap-4">
         <Link
           href={`/${locale}`}
           className="me-auto flex items-center gap-2.5 rounded-lg xl:me-2"
@@ -128,7 +167,7 @@ export function Header() {
           <Logo className="h-10 w-[30px] lg:h-11 lg:w-[33px]" />
           <span className="num whitespace-nowrap text-xl font-bold lg:text-[1.4rem]" dir={locale === "ar" ? "rtl" : "ltr"}>
             {locale === "ar" ? "حياة" : "Hayat"}
-            <span className="text-teal">{locale === "ar" ? " DZ" : "DZ"}</span>
+            <span className="text-teal">DZ</span>
           </span>
         </Link>
         <nav aria-label={t.main} className="hidden flex-1 items-center gap-0.5 xl:flex">
@@ -143,14 +182,15 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <LanguageSwitch />
+        <div className="max-sm:scale-[0.92] max-sm:origin-end"><LanguageSwitch /></div>
+        <ThemeToggle label={t.theme} />
         {viewer?.hasDesk && (
-          <Link href={`/${locale}/desk`} className="btn btn-soft btn-sm whitespace-nowrap max-sm:hidden">
+          <Link href={`/${locale}/desk`} className="btn btn-soft btn-sm whitespace-nowrap max-lg:hidden">
             {t.desk}
           </Link>
         )}
         {viewer?.role === "super_admin" && (
-          <Link href={`/${locale}/admin`} className="btn btn-soft btn-sm whitespace-nowrap max-sm:hidden">
+          <Link href={`/${locale}/admin`} className="btn btn-soft btn-sm whitespace-nowrap max-lg:hidden">
             {t.admin}
           </Link>
         )}
@@ -158,7 +198,7 @@ export function Header() {
           <>
             <Link
               href={`/${locale}/alerts`}
-              className="relative grid size-11 place-items-center rounded-xl hover:bg-rose"
+              className="relative grid size-11 place-items-center rounded-xl transition-colors hover:bg-rose"
               aria-label={`${t.alerts} (${unread})`}
             >
               <Bell className="size-[22px]" />
@@ -170,7 +210,7 @@ export function Header() {
             </Link>
             <Link
               href={`/${locale}/me`}
-              className="grid size-11 place-items-center rounded-xl hover:bg-rose max-xl:hidden"
+              className="grid size-11 place-items-center rounded-xl transition-colors hover:bg-rose max-xl:hidden"
               aria-label={t.me}
             >
               <UserRound className="size-[22px]" />
@@ -193,7 +233,7 @@ export function Header() {
 export function TabBar() {
   const { locale } = useApp();
   const t = copy[locale].tabs;
-  const path = usePathname().replace(/^\/(ar|fr)/, "");
+  const path = usePathname().replace(/^\/(ar|fr|en)/, "");
   const tabs = [
     { href: "/urgent", label: t.urgent, Icon: Droplets },
     { href: "/centres", label: t.centres, Icon: Hospital },
@@ -204,7 +244,7 @@ export function TabBar() {
   return (
     <nav
       aria-label={copy[locale].main}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] xl:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] xl:hidden dark:bg-[rgba(17,24,39,0.96)]"
     >
       <ul className="mx-auto grid max-w-lg grid-cols-5">
         {tabs.map(({ href, label, Icon, main }) => {

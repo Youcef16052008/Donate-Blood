@@ -41,6 +41,22 @@ const copy = {
     saved: "Gardé, envoyé au retour du réseau",
     counts: (a: number, d: number, r: number) => `${a} arrivés, ${d} dons, sur ${r} inscrits`,
   },
+  en: {
+    stage: "Que notez-vous ?",
+    arrived: "Arrivée",
+    donated: "Don terminé",
+    start: "Démarrer la caméra",
+    stop: "Arrêter la caméra",
+    denied: "Caméra indisponible. Autorisez-la dans le navigateur, ou tapez le code.",
+    manual: "Ou tapez le code écrit sous le carré",
+    go: "Valider",
+    recent: "Derniers enregistrés",
+    none: "Pointez la caméra vers le code du donneur. Sans réseau, le scan est gardé puis envoyé plus tard.",
+    ok: "Enregistré",
+    again: "Déjà enregistré",
+    saved: "Gardé, envoyé au retour du réseau",
+    counts: (a: number, d: number, r: number) => `${a} arrivés, ${d} dons, sur ${r} inscrits`,
+  }
 };
 
 type Progress = { registered: number; arrived: number; donated: number };

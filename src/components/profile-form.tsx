@@ -47,6 +47,25 @@ const copy = {
     done: "Enregistrer et commencer",
     saved: "Votre compte est enregistré.",
   },
+  en: {
+    name: "Nom complet",
+    nameHint: "L'hôpital et la famille voient seulement votre prénom, une fois que vous êtes en route.",
+    typeHint: "Vous ne savez pas ? Laissez vide, le centre le déterminera à votre premier don.",
+    sex: "Sexe",
+    m: "Homme",
+    f: "Femme",
+    sexHint: "Fixe le repos entre deux dons : 90 jours pour les hommes, 120 pour les femmes.",
+    commune: "Commune",
+    communeHint: "Pour ne vous alerter que des cas proches. Nous ne suivons pas votre position.",
+    any: "Choisissez la commune",
+    platelets: "J'accepte aussi de donner des plaquettes",
+    plateletsHint: "Environ une heure et demie. Indispensable en oncologie et en pédiatrie.",
+    consent:
+      "J'accepte que mon groupe sanguin et mes dates de don soient conservés, uniquement pour les alertes. Je peux télécharger ou supprimer mes données à tout moment.",
+    law: "Conformément à la loi 18-07 sur la protection des données personnelles.",
+    done: "Enregistrer et commencer",
+    saved: "Votre compte est enregistré.",
+  }
 };
 
 export type ProfileValues = {

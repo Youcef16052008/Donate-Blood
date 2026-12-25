@@ -156,6 +156,76 @@ const copy = {
     verified: "Cas vérifié. Le radar s'élargit.",
     rejected: "L'auteur est prévenu.",
   },
+  en: {
+    posted: "Publié",
+    expires: "Expire dans",
+    verifiedBy: "Vérifié par",
+    communityNote:
+      "Publié par un particulier, pas encore confirmé par un hôpital ou un club. Choisissez « Je suis en route », puis appelez la famille avant de partir.",
+    ofWhich: (a: number, b: number) =>
+      [a && `${common.fr.bags(a)} reçue${a > 1 ? "s" : ""}`, b && `${common.fr.donors(b)} en route ou au centre`]
+        .filter(Boolean)
+        .join(", "),
+    accepts: "Groupes acceptés",
+    go: "Je suis en route",
+    goBackup: "J'y vais en renfort",
+    goLogin: "Me connecter et y aller",
+    commit: "L'hôpital et la famille verront une poche de plus couverte. Choisissez ceci seulement si vous y allez vraiment.",
+    backup: "Assez de donneurs sont en route. Vous pouvez y aller en renfort si quelqu'un manque.",
+    onWay: "Vous êtes en route. Merci.",
+    onWayBody: "Prenez votre pièce d'identité, buvez de l'eau et ne venez pas à jeun.",
+    arrivedTitle: "Votre arrivée est notée.",
+    arrivedBody: "Après le don, l'hôpital ou la famille le confirme et la poche se remplit pour de bon.",
+    doneTitle: "Votre don est fait. Merci.",
+    doneBody: "Votre poche est arrivée. Vos alertes sont en pause le temps que votre corps récupère.",
+    call: "Appeler la famille",
+    message: "Message dans l'app",
+    arrive: "Je suis au centre",
+    drop: "Je ne peux plus venir",
+    dropped: "Annulé. La poche est disponible pour un autre donneur.",
+    demoPhone: "Numéro de démonstration, il ne peut pas être appelé.",
+    queued: "Vous êtes hors ligne. Nous vous noterons en route dès le retour du réseau.",
+    incompatible: "Votre groupe ne convient pas à ce cas, mais le partager peut atteindre la bonne personne.",
+    cooldown: (d: string, n: number) => `Vous avez donné récemment. Prochain don possible le ${d}, dans ${n} jours.`,
+    noType: "Ajoutez votre groupe sanguin à votre compte pour pouvoir répondre.",
+    addType: "Compléter mon compte",
+    closedTitle: { fulfilled: "Ce cas est couvert", expired: "Ce cas a expiré", cancelled: "Ce cas est clôturé", open: "" },
+    closedBody: "Merci à tous ceux qui se sont mobilisés. D'autres patients de la wilaya attendent encore.",
+    others: "Cas ouverts dans cette wilaya",
+    radar: "Radar du sang",
+    radarText: (n: number, km: number) =>
+      n === 0
+        ? `Aucun donneur compatible et disponible à moins de ${km} km.`
+        : `${common.fr.donors(n)} compatible${n > 1 ? "s" : ""} et disponible${n > 1 ? "s" : ""} alerté${n > 1 ? "s" : ""} à moins de ${km} km.`,
+    radarNext: (km: number, left: string | null) =>
+      `S'il manque encore des poches, il s'élargit à ${km} km${left ? ` dans ${left}` : " d'ici une minute"}.`,
+    radarCommunity: "Il reste à 15 km tant que le cas n'est pas vérifié.",
+    radarFull: "Les poches sont couvertes, inutile d'élargir.",
+    directions: "Itinéraire vers l'hôpital",
+    report: "Signaler ce cas",
+    reportTitle: "Quel est le problème ?",
+    reasons: ["Ce cas n'est pas réel", "Le numéro est faux ou ne répond pas", "Le besoin n'existe plus", "On demande de l'argent"],
+    reported: "Signalement reçu. Notre équipe l'examine.",
+    manage: "Gérer votre demande",
+    renew: "Toujours besoin, renouveler 48 h",
+    renewed: "Demande renouvelée pour 48 h.",
+    covered: "C'est couvert, merci",
+    cancel: "Clôturer",
+    closed: "Demande clôturée.",
+    donors: "Donneurs attendus",
+    noDonors: "Personne en route pour l'instant. Partagez la carte pour toucher plus de monde.",
+    slipAdd: "Ajouter la photo du bon de sang",
+    slipHint: "Elle reste privée. Seule une équipe vérifiée la voit pour confirmer votre cas.",
+    slipOk: "Bon reçu. Une équipe vérifiée de votre wilaya l'examine.",
+    team: "Pour l'équipe vérifiée",
+    teamClose: "C'est couvert, clôturer",
+    slipNone: "Aucun bon de sang joint.",
+    slipTitle: "Bon de sang",
+    verify: "Vérifier le cas",
+    reject: "Impossible à vérifier",
+    verified: "Cas vérifié. Le radar s'élargit.",
+    rejected: "L'auteur est prévenu.",
+  }
 };
 
 function Radar({ ctx }: { ctx: CaseContext }) {
@@ -511,6 +581,7 @@ export function CaseLive({ initial }: { initial: CaseContext }) {
             text={{
               ar: `مطلوب متبرّعون بالدم ${showType(c.bloodType)} في ${c.placeAr}، ${c.wilayaAr}.`,
               fr: `Recherche donneurs ${showType(c.bloodType)} : ${c.placeFr}, ${c.wilayaFr}.`,
+              en: `Blood donors needed (${showType(c.bloodType)}) in ${c.placeFr || c.placeAr}, ${c.wilayaFr || c.wilayaAr}.`,
             }}
           />
         </div>

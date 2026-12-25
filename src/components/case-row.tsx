@@ -14,6 +14,7 @@ import { TrustBadge } from "./ui";
 const copy = {
   ar: { of: "من", missing: "ينقص", covered: "كل الأكياس مغطّاة", match: "زمرتك متوافقة", away: "يبعد" },
   fr: { of: "sur", missing: "Il manque", covered: "Toutes les poches sont couvertes", match: "Votre groupe convient", away: "à" },
+  en: { of: "sur", missing: "Il manque", covered: "Toutes les poches sont couvertes", match: "Votre groupe convient", away: "à" }
 };
 
 /** The one sentence that matters: how many bags are still missing. */

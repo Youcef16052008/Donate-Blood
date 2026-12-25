@@ -16,6 +16,12 @@ const copy = {
     placeholder: "Votre message",
     send: "Envoyer",
   },
+  en: {
+    empty: "Aucun message. Dites-leur quand vous arrivez.",
+    emptyOwner: "Aucun message. Dites-lui où vous trouver.",
+    placeholder: "Votre message",
+    send: "Envoyer",
+  }
 };
 
 /** Private thread between one donor and one family. Nobody sees a phone number here. */

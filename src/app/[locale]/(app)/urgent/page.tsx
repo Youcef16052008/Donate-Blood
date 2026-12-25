@@ -9,6 +9,7 @@ import { listWilayas } from "@/server/stats";
 const copy = {
   ar: { title: "الحالات العاجلة", lead: "الكيس الممتلئ تبرّع وصل، ونصف الممتلئ متبرّع في الطريق، والفارغ ما زال ينتظرك." },
   fr: { title: "Cas urgents", lead: "Poche pleine : don reçu. À moitié pleine : donneur en route. Vide : elle vous attend encore." },
+  en: { title: "Cas urgents", lead: "Poche pleine : don reçu. À moitié pleine : donneur en route. Vide : elle vous attend encore." }
 };
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };

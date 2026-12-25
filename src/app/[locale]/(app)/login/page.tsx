@@ -11,6 +11,7 @@ import { smsAvailable } from "@/server/sms";
 const copy = {
   ar: { title: "دخول", lead: "حساب واحد للتبرّع ولطلب الدم. رقم هاتفك يكفي، بلا كلمة سر." },
   fr: { title: "Connexion", lead: "Un seul compte pour donner et pour demander. Votre numéro suffit, sans mot de passe." },
+  en: { title: "Sign in", lead: "One account to give blood and to ask for help. Your phone number is enough — no password." },
 };
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 

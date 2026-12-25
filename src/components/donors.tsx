@@ -25,6 +25,13 @@ const copy = {
     thanks: "Don enregistré. Les alertes du donneur sont en pause.",
     freed: "La poche est de nouveau disponible.",
   },
+  en: {
+    gave: "A donné",
+    absent: "Pas venu",
+    message: "Message",
+    thanks: "Don enregistré. Les alertes du donneur sont en pause.",
+    freed: "La poche est de nouveau disponible.",
+  }
 };
 
 /** Who is coming, first names only. Confirming here is what fills a bag for good. */

@@ -7,7 +7,7 @@ import { uuidSchema } from "@/lib/validate";
 import { pageViewer } from "@/server/auth";
 import { driveProgress, getDrive } from "@/server/drives";
 
-const copy = { ar: { title: "مسح التذاكر", back: "مكتب العمل" }, fr: { title: "Scanner les billets", back: "Espace équipe" } };
+const copy = { ar: { title: "مسح التذاكر", back: "مكتب العمل" }, fr: { title: "Scanner les billets", back: "Espace équipe" }, en: { title: "Scan tickets", back: "Team desk" } };
 type Props = { params: Promise<{ locale: string; id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -17,6 +17,12 @@ const copy = {
     cta: "Cas ouverts maintenant",
     fresh: "Nouveau",
   },
+  en: {
+    none: "Aucune alerte",
+    body: "Le radar vous prévient quand quelqu'un près de vous a besoin de votre groupe.",
+    cta: "Cas ouverts maintenant",
+    fresh: "Nouveau",
+  }
 };
 
 export function Inbox({ alerts }: { alerts: AlertView[] }) {

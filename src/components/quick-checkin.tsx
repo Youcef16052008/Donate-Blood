@@ -29,6 +29,16 @@ const copy = {
     saved: "Action enregistrée sur le téléphone, envoyée dès le retour du réseau.",
     error: "Impossible d'enregistrer ce code. Vérifiez le réseau ou vos droits.",
   },
+  en: {
+    arrived: "Enregistrer l'arrivée",
+    donated: "Confirmer le don",
+    confirmArrived: "Confirmer l'arrivée en un geste",
+    confirmDonated: "Confirmer le don en un geste",
+    welcome: "Bienvenue",
+    already: "Cette étape était déjà enregistrée.",
+    saved: "Action enregistrée sur le téléphone, envoyée dès le retour du réseau.",
+    error: "Impossible d'enregistrer ce code. Vérifiez le réseau ou vos droits.",
+  }
 };
 
 /** One-tap staff confirmation after scanning a donor's QR with the native camera. */

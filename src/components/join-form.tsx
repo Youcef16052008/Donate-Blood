@@ -57,6 +57,29 @@ const copy = {
     sentBody: "Nous vous appelons pour confirmer, puis votre espace de travail s'ouvre. Vous recevrez une alerte.",
     home: "Retour à l'accueil",
   },
+  en: {
+    type: "Qui êtes-vous ?",
+    pick: "Votre établissement dans l'annuaire",
+    pickHint: "Choisissez-le dans la liste pour éviter un doublon.",
+    notListed: "Il n'est pas dans la liste",
+    choose: "Choisissez l'établissement",
+    nameAr: "Nom en arabe",
+    nameFr: "Nom en français",
+    address: "Adresse",
+    phone: "Téléphone public",
+    phoneHint: "Facultatif. Visible par tous.",
+    proofOrg: "Agrément ou lettre de l'institution",
+    proofHospital: "Lettre officielle avec cachet de l'hôpital",
+    proofHint: "Document privé. Seule l'équipe de vérification le voit, par un lien de cinq minutes.",
+    add: "Prendre une photo ou choisir un fichier",
+    note: "Présentez votre action en deux lignes",
+    callback: "Numéro où vous rappeler pour confirmer",
+    send: "Envoyer la demande",
+    missing: "Complétez les champs et joignez le document.",
+    sentTitle: "Demande reçue",
+    sentBody: "Nous vous appelons pour confirmer, puis votre espace de travail s'ouvre. Vous recevrez une alerte.",
+    home: "Retour à l'accueil",
+  }
 };
 
 export function JoinForm({

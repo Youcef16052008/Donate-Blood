@@ -57,6 +57,30 @@ const copy = {
       admin: ["Équipe HayatDZ", "Valide les équipes, traite les signalements, lance les appels"],
     },
   },
+  en: {
+    phone: "Your phone number",
+    hint: "We'll send you a six-digit code. Neither families nor donors see your number.",
+    send: "Send code",
+    code: "Code",
+    sentTo: "Code sent to",
+    enter: "Sign in",
+    change: "Change number",
+    again: "Send a new code",
+    google: "Continue with Google",
+    googleFailed: "Google sign-in didn't work. Try again or use your phone number.",
+    smsOff: "SMS sign-in isn't active yet. Use Google to continue safely.",
+    noAuth: "Sign-in isn't configured right now. Please try again later.",
+    demoCode: "This demo doesn't send SMS. Your code is",
+    demoTitle: "Ready-to-try accounts",
+    demoBody: "Sign in with one tap and see the platform as each role sees it.",
+    personas: {
+      donor: ["Donor in Oran", "O+, available, with alerts and a drive ticket"],
+      family: ["Family who posted a request", "A donor on the way, messages, and a case waiting for verification"],
+      hospital: ["CTS coordinator", "Verifies cases, confirms donations, updates stock"],
+      club: ["University club manager", "Verifies local cases, publishes drives, scans tickets"],
+      admin: ["HayatDZ team", "Approves teams, handles reports, launches alerts"],
+    },
+  },
 };
 const ICONS = { donor: HeartHandshake, family: Users, hospital: Hospital, club: Building2, admin: Shield };
 type Persona = keyof typeof ICONS;

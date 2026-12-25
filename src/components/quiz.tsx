@@ -105,6 +105,57 @@ const copy = {
     waitCta: "Partager un cas urgent",
     alt: "Une donneuse souriante boit un jus après son don",
   },
+  en: {
+    yes: "Oui",
+    no: "Non",
+    back: "Question précédente",
+    step: (n: number) => `Question ${n} sur 5`,
+    again: "Recommencer",
+    questions: [
+      {
+        q: "Avez-vous entre 18 et 65 ans ?",
+        hint: "",
+        ok: true,
+        stop: "En Algérie, on donne son sang de 18 à 65 ans. Vous pouvez quand même partager un cas urgent ou accompagner un donneur.",
+      },
+      {
+        q: "Pesez-vous 50 kg ou plus ?",
+        hint: "",
+        ok: true,
+        stop: "Sous 50 kg, un don fatiguerait trop votre corps. Partagez les cas autour de vous, cela sauve aussi.",
+      },
+      {
+        q: "Avez-vous donné au cours des 3 derniers mois ?",
+        hint: "Pour les femmes : au cours des 4 derniers mois.",
+        ok: false,
+        stop: "Votre corps reconstitue encore ce que vous avez donné. On attend 3 mois (hommes) ou 4 mois (femmes) entre deux dons.",
+      },
+      {
+        q: "Avez-vous été malade ces 14 derniers jours ?",
+        hint: "Fièvre, infection ou antibiotiques.",
+        ok: false,
+        stop: "Attendez deux semaines après la guérison, puis revenez. Votre sécurité et celle du patient d'abord.",
+      },
+      {
+        q: "L'une de ces situations vous concerne-t-elle ?",
+        hint: "Tatouage, piercing ou opération depuis moins de 4 mois, grossesse ou accouchement depuis moins de 6 mois.",
+        ok: false,
+        stop: "Le don est reporté, pas annulé. Demandez au médecin du centre à partir de quand vous pourrez donner.",
+      },
+    ],
+    passTitle: "Vous pouvez donner, en principe",
+    passBody: "Le médecin du centre le confirme par un court examen avant le don.",
+    bring: [
+      "Prenez votre pièce d'identité",
+      "Mangez léger, buvez de l'eau, ne venez pas à jeun",
+      "Prévoyez environ 45 minutes, dont 8 à 10 pour le don",
+    ],
+    cta: "Voir qui a besoin de moi",
+    centres: "Centre le plus proche",
+    waitTitle: "Pas aujourd'hui",
+    waitCta: "Partager un cas urgent",
+    alt: "Une donneuse souriante boit un jus après son don",
+  }
 };
 
 /** Runs entirely on the phone: works offline, and no answer is ever sent anywhere. */

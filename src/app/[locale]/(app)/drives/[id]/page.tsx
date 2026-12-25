@@ -38,6 +38,18 @@ const copy = {
     tips: ["Dormez bien, mangez léger, buvez de l'eau", "Prenez votre pièce d'identité", "Portez une manche facile à relever"],
     check: "Un doute ? Cinq questions suffisent",
   },
+  en: {
+    back: "Toutes les collectes",
+    by: "Organisée par",
+    from: "de",
+    to: "à",
+    joined: (n: string, of: number) => `Déjà ${n}. Objectif : ${of}.`,
+    first: (of: number) => `Soyez le premier inscrit. Objectif : ${of}.`,
+    route: "Itinéraire",
+    prepare: "Avant de venir",
+    tips: ["Dormez bien, mangez léger, buvez de l'eau", "Prenez votre pièce d'identité", "Portez une manche facile à relever"],
+    check: "Un doute ? Cinq questions suffisent",
+  }
 };
 type Props = { params: Promise<{ locale: string; id: string }> };
 
@@ -127,6 +139,7 @@ export default async function DrivePage({ params }: Props) {
               text={{
                 ar: `${d.titleAr}، ${d.wilayaAr}، ${fmtDate(d.startsAt, "ar", { weekday: true })}.`,
                 fr: `${d.titleFr}, ${d.wilayaFr}, ${fmtDate(d.startsAt, "fr", { weekday: true })}.`,
+                en: `${d.titleFr}, ${d.wilayaFr}, ${fmtDate(d.startsAt, "en", { weekday: true })}.`,
               }}
             />
           </div>

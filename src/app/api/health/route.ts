@@ -13,9 +13,10 @@ export async function GET() {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("[health]", error);
-    const safe = /DATABASE_URL|password|authentication|connect|timeout|SSL|certificate|self-signed|relation|does not exist|permission|ECONN/i.test(message)
-      ? message.slice(0, 180)
-      : "boot_failed";
+    const safe = message
+      .replace(/postgresql:\/\/[^\s]+/gi, "[redacted-db-url]")
+      .replace(/password=[^\s&]+/gi, "password=[redacted]")
+      .slice(0, 200);
     return Response.json({ ok: false, db: hasDb, error: safe }, { status: 500 });
   }
 }
